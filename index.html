@@ -282,20 +282,33 @@
             });
         });
 
-        // ===== 访客计数（服务端：count.php 读写同目录 count.txt，基数 90000） =====
+        // ===== 访客计数（服务端计数器 API，基数 90000） =====
         (function () {
             var el = document.getElementById('visit-count');
-            fetch('count.php', { cache: 'no-store' })
-                .then(function (r) { return r.ok ? r.json() : null; })
-                .then(function (j) {
-                    if (j && typeof j.count === 'number') {
-                        el.textContent = j.count.toLocaleString('zh-CN');
-                    } else {
-                        el.textContent = '--';
-                    }
-                })
+            // 计数器 API 地址（已部署：hicar-counter-api，sharecode 为访问参数）
+            var COUNTER_API = 'https://hicar-counter-api.app.workbuddy.host/count?sharecode=RY2XGFAVFC';
+
+            function show(v) { if (el) el.textContent = v; }
+
+            function request() {
+                // 加时间戳参数绕过中间层缓存；不发送 Referer，避免被风控拦截
+                var url = COUNTER_API + (COUNTER_API.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now();
+                return fetch(url, { cache: 'no-store', referrerPolicy: 'no-referrer' })
+                    .then(function (r) { return r.ok ? r.json() : null; });
+            }
+
+            function render(j) {
+                show((j && typeof j.count === 'number') ? j.count.toLocaleString('zh-CN') : '--');
+            }
+
+            request()
+                .then(render)
                 .catch(function () {
-                    if (el) el.textContent = '--';
+                    // 失败自动重试一次，应对瞬时网络问题
+                    request().then(render).catch(function (e2) {
+                        console.warn('访客计数请求失败:', e2);
+                        show('--');
+                    });
                 });
         })();
 
