@@ -189,10 +189,29 @@
             z-index: 10;
         }
         @media (max-width: 720px) {
-            body { align-items: flex-start; padding-top: 240px; }
-            .widget-panel { top: 16px; left: 16px; right: 16px; }
-            .widget-card { width: auto; flex: 1; }
-            .visit-counter { right: 16px; bottom: 16px; }
+            /* 移动端：组件改为正常文档流，排在主内容上方，不再 fixed 悬浮遮挡标题 */
+            body {
+                display: block;
+                padding: 14px 14px 40px;
+                text-align: center;
+            }
+            .lang-switch { top: 12px; right: 12px; }
+            .widget-panel {
+                position: static;
+                left: auto; top: auto; right: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+                max-width: 360px;
+                margin: 0 auto 26px;
+                z-index: auto;
+            }
+            .widget-card { width: 100%; flex: none; padding: 12px 14px; }
+            .weather-days { display: none; }
+            .container { margin: 0 auto; }
+            .domain { font-size: clamp(30px, 9vw, 48px); word-break: break-word; }
+            .visit-counter { position: static; display: inline-block; margin-top: 26px; }
         }
     </style>
 </head>
