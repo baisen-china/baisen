@@ -188,6 +188,38 @@
             -webkit-backdrop-filter: blur(10px);
             z-index: 10;
         }
+        /* ===== 桌面端整体放大 125% ===== */
+        @media (min-width: 721px) {
+            body {
+                font-size: 20px;
+                padding: 25px;
+            }
+            .container { max-width: 750px; }
+            .lang-switch { top: 25px; right: 25px; }
+            .lang-btn { padding: 8px 15px; }
+            .domain { font-size: 60px; margin-bottom: 25px; }
+            .title { font-size: 35px; margin-bottom: 38px; }
+            .contact { margin: 38px 0; font-size: 25px; line-height: 1.8; }
+            .contact-item { margin: 12px 0; }
+            .note { margin-top: 50px; font-size: 18px; }
+            .widget-panel { top: 25px; left: 25px; gap: 15px; }
+            .widget-card { width: 310px; padding: 15px 17px; }
+            .widget-title { font-size: 16px; margin-bottom: 10px; }
+            .cal-nav { font-size: 19px; padding: 3px 10px; }
+            .cal-grid { font-size: 15px; gap: 3px; }
+            .cal-grid .cell { padding: 4px 0; }
+            .cal-grid .head { font-size: 14px; padding-bottom: 5px; }
+            .weather-main { gap: 15px; }
+            .weather-emoji { font-size: 45px; }
+            .weather-temp { font-size: 32px; }
+            .weather-desc { font-size: 16px; margin-top: 3px; }
+            .weather-meta { font-size: 15px; margin-top: 10px; }
+            .weather-days { font-size: 15px; margin-top: 10px; padding-top: 8px; }
+            .weather-day-row { padding: 3px 0; }
+            .weather-cities { font-size: 15px; margin-top: 10px; padding-top: 10px; gap: 8px; }
+            .city-chip { font-size: 15px; min-width: 60px; padding: 5px 0; }
+            .visit-counter { font-size: 16px; padding: 10px 20px; right: 25px; bottom: 25px; }
+        }
         @media (max-width: 720px) {
             /* 移动端：组件改为正常文档流，排在主内容上方，不再 fixed 悬浮遮挡标题 */
             body {
